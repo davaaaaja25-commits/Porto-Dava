@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dava Chalista | Portfolio</title>
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff00ff;
+            --bg-dark: #0a0a0c;
+            --card-bg: #15151b;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Efek Scanline (Garis Televisi Tua) */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 100;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Glitch Card */
+        .profile-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan), inset 0 0 5px var(--neon-cyan);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            clip-path: polygon(0 0, 95% 0, 100% 5%, 100% 100%, 5% 100%, 0 95%);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin: 0;
+            color: var(--neon-cyan);
+            text-shadow: 2px 2px var(--neon-pink);
+            letter-spacing: 3px;
+        }
+
+        .role {
+            font-weight: bold;
+            color: var(--neon-pink);
+            margin-bottom: 20px;
+            display: block;
+            letter-spacing: 2px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .info-table td {
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .label {
+            color: #888;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .value {
+            text-align: right;
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--neon-cyan);
+        }
+
+        /* Button Interaktif */
+        .btn {
+            margin-top: 30px;
+            display: inline-block;
+            background: transparent;
+            color: var(--neon-pink);
+            border: 1px solid var(--neon-pink);
+            padding: 10px 20px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            width: calc(100% - 40px);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--neon-pink);
+            color: white;
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        /* Animasi Flicker */
+        @keyframes flicker {
+            0% { opacity: 0.95; }
+            5% { opacity: 0.5; }
+            10% { opacity: 0.9; }
+            100% { opacity: 1; }
+        }
+
+        .flicker {
+            animation: flicker 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="profile-card">
+        <div class="flicker">
+            <h1>DAVA CHALISTA</h1>
+            <span class="role">DIGITAL CITIZEN // 1.0</span>
+        </div>
+        
+        <table class="info-table">
+            <tr>
+                <td class="label">Identitas</td>
+                <td class="value">Dava Chalista A.R</td>
+            </tr>
+            <tr>
+                <td class="label">Usia</td>
+                <td class="value">18 Tahun</td>
+            </tr>
+            <tr>
+                <td class="label">Edukasi Terakhir</td>
+                <td class="value">SMA Negeri 1 Magetan</td>
+            </tr>
+            <tr>
+                <td class="label">Status</td>
+                <td class="value" style="color: #39ff14;">ONLINE</td>
+            </tr>
+        </table>
+
+        <a href="#" class="btn" onclick="alert('System: Menghubungkan ke Jaringan Dava...')">Inisialisasi Kontak</a>
+    </div>
+</div>
+
+</body>
+</html>
